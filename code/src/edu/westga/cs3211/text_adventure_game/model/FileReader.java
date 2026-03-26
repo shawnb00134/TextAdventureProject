@@ -30,10 +30,10 @@ public class FileReader {
 	 * FileReader Constructor
 	 */
 	public FileReader() {
-		this.gameMapFile = "src/edu/westga/cs3211/text_adventure_game/assets/gameLocations.txt";
-		 this.hazardFile = "src/edu/westga/cs3211/text_adventure_game/assets/hazards.txt";
-		 this.npcFile = "src/edu/westga/cs3211/text_adventure_game/assets/npcs.txt";
-		 this.itemFile = "src/edu/westga/cs3211/text_adventure_game/assets/items.txt";
+		this.gameMapFile = "/edu/westga/cs3211/text_adventure_game/assets/gameLocations.txt";
+		 this.hazardFile = "/edu/westga/cs3211/text_adventure_game/assets/hazards.txt";
+		 this.npcFile = "/edu/westga/cs3211/text_adventure_game/assets/npcs.txt";
+		 this.itemFile = "/edu/westga/cs3211/text_adventure_game/assets/items.txt";
 		
 		 this.gameLocations = new HashMap<>();
 		 this.hazards = new HashMap<>();
@@ -76,7 +76,7 @@ public class FileReader {
 	}
 
 	private void loadItems() {
-		try (Scanner scanner = new Scanner(new File(this.itemFile))) {
+		try (Scanner scanner = new Scanner(getClass().getResourceAsStream(this.itemFile))) {
 			while (scanner.hasNextLine()) {
 				String name = scanner.nextLine();
 				
@@ -88,13 +88,11 @@ public class FileReader {
 				Item item = new Item(name, description);
 				this.items.put(name, item);
 			}
-		} catch (FileNotFoundException exception) {
-			System.err.println("Item file not found.");
 		}
 	}
 
 	private void loadHazards() {
-		try (Scanner scanner = new Scanner(new File(this.hazardFile))) {
+		try (Scanner scanner = new Scanner(getClass().getResourceAsStream(this.hazardFile))) {
 			while (scanner.hasNextLine()) {
 				String name = scanner.nextLine().trim();
 				 if (name.isEmpty()) {
@@ -105,13 +103,11 @@ public class FileReader {
 				Hazard hazard = new Hazard(name, description, damage);
 				this.hazards.put(name, hazard);
 			}
-		} catch (FileNotFoundException exception) {
-			System.err.println("Hazard file not found.");
 		}
 	}
 
 	private void loadNpcs() {
-		try (Scanner scanner = new Scanner(new File(this.npcFile))) {
+		try (Scanner scanner = new Scanner(getClass().getResourceAsStream(this.npcFile))) {
 			while (scanner.hasNextLine()) {
 				String type = scanner.nextLine();
 				
@@ -135,13 +131,11 @@ public class FileReader {
 					this.npcs.put(name, friendly);
 				}
 			}
-		} catch (FileNotFoundException ex) {
-			System.err.println("NPC file not found.");
 		}
 	}
 
 	private void loadLocations() {
-		try (Scanner scanner = new Scanner(new File(this.gameMapFile))) {
+		try (Scanner scanner = new Scanner(getClass().getResourceAsStream(this.gameMapFile))) {
 			while (scanner.hasNextLine()) {
 				String name = scanner.nextLine().trim();
 				if (name.isEmpty()) {
@@ -171,8 +165,6 @@ public class FileReader {
 
 				this.gameLocations.put(name, location);
 			}
-		} catch (FileNotFoundException ex) {
-			System.err.println("Game map file not found.");
 		}
 	}
 

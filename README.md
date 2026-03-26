@@ -17,14 +17,31 @@ Dragon, Goblin, Wolf, Angel, Healer
 
 To "DROP" an item, click the image of the item.
 
-Notes:
-- Jar files for JavaFX are now included in the repository.
+RUN:
+To launch the project go to the release folder. Launch Powershell, then copy and paste the text below:
+java --module-path "../code/resources/lib" --add-modules javafx.controls,javafx.fxml -jar TextAdventureGameRunnable.jar
 
-Eclipse - Run COnfigurations -> VM arguments:
---module-path "${eclipse_home}/javafx-sdk/lib"
---add-modules javafx.controls,javafx.fxml
+In IDE:
+- In Eclipse set the project location to "TextAdventureProject\code".
+- In right click the project in the package explorer, go to Build Path, and select Build Path Configuration.
+- If the javajfx jar files are not populated, select Modulepath.
+- Click Add JARs..
+- Navigate to resources/lib and select base, controls, fxml, graphics, media, swing, web, and swt.
+- Click 'OK' then click 'Apply and Close'
+- Open the file drop down until Main.java is visable.
+- Right click on Main.java and navigate to Arguments and paste the following in 'VM arguments' then click Run:
+	--module-path "resources\lib"
+	--add-modules javafx.controls,javafx.fxml
+- 
 
 Team Members:
 Shawn Bretthauer
 El Akaya
 Kelis Gates
+
+Software:
+IDE - Eclipse 2025-12
+Plugin - e(fx)clipse 3.8.0
+
+Notes:
+- Included the bin and lib folders for launching the project locally.
